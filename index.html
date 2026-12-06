@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0912">
+<title>NetherLink | Minecraft Tools</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b0912;
+ color:#f5f0ff;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{
+ text-align:center;
+ padding:30px 0;
+}
+.logo{
+ color:#c084fc;
+ font-size:34px;
+ font-weight:900;
+}
+header p{color:#aaa}
+.container{max-width:500px;margin:auto}
+.card{
+ background:#171321;
+ border:1px solid #38264d;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+}
+h2{margin-top:0;font-size:21px}
+label{
+ display:block;
+ color:#c4b5d4;
+ margin:15px 0 7px;
+ font-size:14px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #49345f;
+ background:#0d0b13;
+ color:white;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ background:#9333ea;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.primary{width:100%;margin-top:20px}
+.result{
+ display:none;
+ background:#251637;
+ border:1px solid #7042a0;
+ border-radius:12px;
+ padding:18px;
+ margin-top:18px;
+}
+.coordinates{
+ font-size:23px;
+ color:#d8b4fe;
+ font-weight:bold;
+ margin:12px 0;
+}
+.copy{width:100%;margin-top:10px}
+.note{
+ color:#999;
+ font-size:12px;
+ line-height:1.7;
+}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:12px;
+ padding:20px;
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">🔥 NetherLink</div>
+ <p>Your Minecraft World Companion</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+ <h2>Coordinate Converter</h2>
+ <p class="note">Convert your Minecraft coordinates instantly.</p>
+
+ <label>Minecraft Edition</label>
+ <select id="edition">
+  <option>Java Edition</option>
+  <option>Bedrock Edition</option>
+ </select>
+
+ <label>Conversion Direction</label>
+ <select id="direction">
+  <option value="nether">Overworld → Nether</option>
+  <option value="overworld">Nether → Overworld</option>
+ </select>
+
+ <label>X Coordinate</label>
+ <input id="x" type="number" step="any" placeholder="Enter X coordinate">
+
+ <label>Z Coordinate</label>
+ <input id="z" type="number" step="any" placeholder="Enter Z coordinate">
+
+ <button class="primary" onclick="convert()">Convert Coordinates</button>
+
+ <div class="result" id="result">
+  <strong>Converted Coordinates</strong>
+  <div class="coordinates" id="output"></div>
+  <p class="note">Y coordinate stays unchanged.</p>
+  <button class="copy" onclick="copyCoordinates()">Copy Coordinates</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>About NetherLink</h2>
+ <p class="note">
+  NetherLink is a Minecraft companion for Java and Bedrock players.
+  Convert coordinates and manage your Minecraft world.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ NetherLink © 2026
+ <br>Made for Minecraft players.
+</footer>
+
+<script>
+let converted="";
+
+function convert(){
+ const xInput=document.getElementById("x").value.trim();
+ const zInput=document.getElementById("z").value.trim();
+
+ if(xInput===""||zInput===""){
+  alert("Please enter both X and Z coordinates.");
+  return;
+ }
+
+ const x=Number(xInput);
+ const z=Number(zInput);
+
+ if(!Number.isFinite(x)||!Number.isFinite(z)){
+  alert("Invalid coordinates.");
+  return;
+ }
+
+ const direction=document.getElementById("direction").value;
+
+ let newX,newZ;
+
+ if(direction==="nether"){
+  newX=x/8;
+  newZ=z/8;
+ }else{
+  newX=x*8;
+  newZ=z*8;
+  
+ }
+
+ const format=n=>Number(n.toFixed(3));
+
+ converted="X: "+format(newX)+" | Z: "+format(newZ);
+
+ document.getElementById("output").textContent=converted;
+ document.getElementById("result").style.display="block";
+}
+
+async function copyCoordinates(){
+ try{
+  await navigator.clipboard.writeText(converted);
+  alert("Coordinates copied successfully!");
+ }catch(error){
+  alert("Copy is unavailable. Please copy manually: "+converted);
+ }
+}
+</script>
+
+</body>
+</html>
